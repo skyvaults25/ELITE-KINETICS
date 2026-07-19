@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kesavanblack.github.io/-ELITE-KINETICS/sitemap.xml

@@ -1,0 +1,215 @@
+/* ═══════════════════════════════════════
+   ELITE KINETICS — CUSTOM GLOBAL STYLES
+═══════════════════════════════════════ */
+
+/* Reset & Scroll behavior */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+/* Typography styles */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Outfit', sans-serif;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+  background: #00B4FF;
+  border-radius: 3px;
+}
+
+/* ── CUSTOM GRADIENT TEXTS ── */
+.gradient-text-blue {
+  background: linear-gradient(135deg, #00B4FF, #0090CC);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-gold {
+  background: linear-gradient(135deg, #F5C542, #D4A820);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── INFINITE TRUST TICKER ANIMATION ── */
+.ticker-wrap {
+  overflow: hidden;
+  width: 100%;
+}
+
+.ticker-inner {
+  display: flex;
+  width: max-content;
+  animation: ticker-scroll 30s linear infinite;
+}
+
+@keyframes ticker-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* ── 3D CARD DEPTH SHADOWS ── */
+.card-3d-shadow {
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.card-3d-shadow:hover {
+  box-shadow: 
+    0 24px 60px rgba(0, 180, 255, 0.15), 
+    0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* ── 3D FLOATING ANIMATIONS ── */
+@keyframes floatY {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-10px); }
+}
+
+.float-anim {
+  animation: floatY 4s ease-in-out infinite;
+}
+
+.float-anim-delay {
+  animation: floatY 4s ease-in-out infinite;
+  animation-delay: 1.5s;
+}
+
+/* ── PERSPECTIVE STYLES ── */
+.perspective-section {
+  perspective: 1200px;
+  perspective-origin: center center;
+}
+
+.tilt-card {
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 0.1s ease-out;
+}
+
+/* ── WHATSAPP PULSE RING GLOW ── */
+@keyframes pulseRing {
+  0%   { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+.pulse-ring {
+  position: relative;
+}
+
+.pulse-ring::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  background: #25D366;
+  animation: pulseRing 1.8s ease-out infinite;
+  z-index: -1;
+}
+
+/* ── SCROLL REVEAL ENTRANCE ── */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(40px) rotateX(4deg);
+  transition: opacity 0.8s cubic-bezier(0.23, 1, 0.32, 1), 
+              transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.scroll-reveal.in-view {
+  opacity: 1;
+  transform: translateY(0) rotateX(0deg);
+}
+
+/* ── HERO GRAPHICS ANIMATIONS ── */
+@keyframes fadeUp {
+  0% { opacity: 0; transform: translateY(30px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+  opacity: 0;
+}
+
+.animate-fade-in {
+  animation: fadeIn 1s ease-out forwards;
+  opacity: 0;
+}
+
+/* ── BUTTON SHIMMER GLOW ── */
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.btn-shimmer {
+  background-size: 200% auto;
+  animation: shimmer 3s linear infinite;
+}
+
+/* ── FLOATING WHATSAPP BUTTON SCROLL REVEAL ── */
+.whatsapp-float {
+  opacity: 0;
+  transform: translateY(100px) scale(0.8);
+  pointer-events: none;
+  transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.whatsapp-float.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.whatsapp-float.show:hover {
+  transform: translateY(-5px) scale(1.1) !important;
+}
+
+/* ── MEDIA GALLERY TRANSITIONS ── */
+.gallery-card {
+  transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
+              transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+              visibility 0.4s;
+}
+
+.gallery-card.hidden {
+  opacity: 0;
+  transform: scale(0.9);
+  pointer-events: none;
+  position: absolute;
+  width: 0;
+  height: 0;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  border: none;
+}
+
